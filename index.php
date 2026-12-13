@@ -123,21 +123,15 @@ try {
 ?>
 
 
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="ru">
 <?php $pageTitle = 'Список объектов'; include 'includes/header.php'; ?>
 <body>
 
-
 <?php include 'modules/admin/user_panel.php'; ?>
 
 
-    <div class="container">
+    <div class="container-fluid">
 
 
 
@@ -156,6 +150,11 @@ try {
                 <a href="problem.php" class="map-button">
                     <span class="button-text">Проблемы</span>
                     <i class="fas fa-list"></i>
+                </a>
+
+                <a href="/document.php" class="map-button">
+                    <span class="button-text">Документы</span>
+                    <i class="fas fa-folder-open"></i>
                 </a>
 
 

@@ -113,6 +113,7 @@ try {
 $mapData = [];
 $withCoords = 0;
 $withoutCoords = 0;
+$activeRepairsCount = 0;
 
 foreach ($objects as $obj) {
     // Берем координаты
@@ -127,6 +128,11 @@ foreach ($objects as $obj) {
         
         // Проверяем, что это числа
         if (is_numeric($lat) && is_numeric($lng)) {
+            $problemsCount = (int)($obj['active_problems_count'] ?? 0);
+            // Если есть активная проблема (ремонт) - увеличиваем счетчик
+            if ($problemsCount > 0) {
+                $activeRepairsCount++;
+            }
             $mapData[] = [
                 // 'id' => $obj['id'] ?? null,
                 'id' => (int)$obj['id'],
@@ -136,7 +142,8 @@ foreach ($objects as $obj) {
                 'phone' => $obj['phone'] ?? '',
                 'name' => $obj['name'] ?? '',
                 'lat' => (float)$lat,
-                'lng' => (float)$lng
+                'lng' => (float)$lng,
+                'active_problems_count' => $problemsCount
             ];
             $withCoords++;
         } else {
@@ -227,15 +234,15 @@ if ($mapDataJson === false) {
         
         <div class="progress-stats">
             <div class="progress-stat">
-                <span class="stat-label">Всего объектов</span>
+                <span class="stat-label">Всего</span>
                 <span class="stat-value status-total"><?php echo $totalObjects; ?></span>
             </div>
             <div class="progress-stat">
-                <span class="stat-label">Выполнено ТО</span>
+                <span class="stat-label">Выполнено</span>
                 <span class="stat-value status-working"><?php echo $completedObjects; ?></span>
             </div>
             <div class="progress-stat">
-            <span class="stat-label">Статусы ТО</span>
+            <span class="stat-label">Статусы</span>
                 <div class="stat-values">
                     <span class="stat-value status-working" id="statWorking"><?php echo $workingCount; ?></span>
                     <span class="stat-separator">/</span>
@@ -243,6 +250,10 @@ if ($mapDataJson === false) {
                     <span class="stat-separator">/</span>
                     <span class="stat-value status-not-working" id="statNotWorking"><?php echo $notWorkingCount; ?></span>
                 </div>
+            </div>
+            <div class="progress-stat">
+                <span class="stat-label">Ремонты</span>
+                <span class="stat-value" style="color: #f44336; font-weight: bold;"><?php echo $activeRepairsCount; ?></span>
             </div>
             <div class="progress-stat">
                 <span class="stat-label">Осталось</span>

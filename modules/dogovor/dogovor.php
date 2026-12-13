@@ -96,10 +96,9 @@ try {
     <?php $pageTitle = 'Учет договоров'; include __DIR__ . '/../../includes/header.php'; ?>
 <body>
 
-
 <?php include __DIR__ . '/../../modules/admin/user_panel.php'; ?>
 
-    <div class="container">
+    <div class="container-fluid">
         <div>
             <div class="controls">
 
@@ -118,6 +117,11 @@ try {
                 <a href="/problem.php" class="map-button">
                     <span class="button-text">Проблемы</span>
                     <i class="fas fa-list"></i>
+                </a>
+
+                <a href="/document.php" class="map-button">
+                    <span class="button-text">Документы</span>
+                    <i class="fas fa-folder-open"></i>
                 </a>
 
                 <a href="/charts.php" class="map-button">

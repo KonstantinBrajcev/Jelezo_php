@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
       - name: FTP Deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
@@ -22,7 +22,10 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           protocol: ftp
           security: loose
+          timeout: 100000
           exclude: |
+            assets/uploads/
+            assets/uploads/**
             .git
             .git/
             .git/**
