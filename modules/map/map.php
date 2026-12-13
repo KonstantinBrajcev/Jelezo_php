@@ -64,11 +64,10 @@ try {
     $sqlStats = "SELECT s.result,
                     COUNT(DISTINCT s.object_id) as count
                 FROM LIFTEH_service s
-                INNER JOIN (SELECT 
-                        object_id,
-                        MAX(service_date) as max_date
+                INNER JOIN (
+                    SELECT object_id, MAX(service_date) as max_date
                     FROM LIFTEH_service
-                    WHERE service_date <= :targetDate
+                    WHERE strftime('%Y-%m', service_date) = strftime('%Y-%m', :targetDate)
                     GROUP BY object_id
                 ) last_service ON s.object_id = last_service.object_id 
                     AND s.service_date = last_service.max_date
@@ -77,8 +76,8 @@ try {
                     AND o.$monthColumn IS NOT NULL
                     AND o.$monthColumn != '' 
                     AND CAST(o.$monthColumn AS TEXT) != '0'
-                    AND strftime('%Y-%m', s.service_date) = strftime('%Y-%m', :targetDate)
                 GROUP BY s.result";
+
     $stmt = $pdo->prepare($sqlStats);
     $stmt->execute([':targetDate' => sprintf('%04d-%02d-01', date('Y'), $selectedMonth)]);
     $statsResult = $stmt->fetchAll(PDO::FETCH_ASSOC);
